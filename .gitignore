@@ -1,0 +1,30 @@
+﻿# OS Files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor directories
+.vscode/
+.idea/
+*.sublime-*
+
+# Dependencies
+node_modules/
+bower_components/
+
+# Build tools
+.sass-cache/
+*.css.map
+*.scss.map
+
+# Prepros
+prepros.config
+prepros-6.config
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
