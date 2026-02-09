@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Wamfa &mdash; Players</title>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, shrink-to-fit=no"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="fonts/icomoon/style.css" />
+
+    <link rel="stylesheet" href="css/bootstrap/bootstrap.css" />
+    <link rel="stylesheet" href="css/jquery-ui.css" />
+    <link rel="stylesheet" href="css/owl.carousel.min.css" />
+    <link rel="stylesheet" href="css/owl.theme.default.min.css" />
+    <link rel="stylesheet" href="css/owl.theme.default.min.css" />
+
+    <link rel="stylesheet" href="css/jquery.fancybox.min.css" />
+
+    <link rel="stylesheet" href="css/bootstrap-datepicker.css" />
+
+    <link rel="stylesheet" href="fonts/flaticon/font/flaticon.css" />
+
+    <link rel="stylesheet" href="css/aos.css" />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+
+  <body>
+    <div class="site-wrap">
+      <div class="site-mobile-menu site-navbar-target">
+        <div class="site-mobile-menu-header">
+          <div class="site-mobile-menu-close">
+            <span class="icon-close2 js-menu-toggle"></span>
+          </div>
+        </div>
+        <div class="site-mobile-menu-body"></div>
+      </div>
+
+      <header class="site-navbar py-4" role="banner">
+        <div class="container">
+          <div class="d-flex align-items-center">
+            <div class="site-logo">
+              <a href="index.html">
+                <img src="images/Wamfa_logo-removebg-preview.png" alt="Logo" />
+              </a>
+            </div>
+            <div class="ml-auto">
+              <nav
+                class="site-navigation position-relative text-right"
+                role="navigation"
+              >
+                <ul
+                  class="site-menu main-menu js-clone-nav mr-auto d-none d-lg-block"
+                >
+                  <li><a href="index.html" class="nav-link">Home</a></li>
+                  <li><a href="about.html" class="nav-link">About</a></li>
+                  <li><a href="matches.html" class="nav-link">Matches</a></li>
+                  <li class="active">
+                    <a href="players.html" class="nav-link">Players</a>
+                  </li>
+                  <li><a href="blog.html" class="nav-link">Blog</a></li>
+                  <li><a href="contact.html" class="nav-link">Contact</a></li>
+                </ul>
+              </nav>
+
+              <a
+                href="#"
+                class="d-inline-block d-lg-none site-menu-toggle js-menu-toggle text-black float-right text-white"
+                ><span class="icon-menu h3 text-white"></span
+              ></a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <style>
+        .players-section {
+          padding: 200px 0 40px;
+          margin-left: 15px;
+        }
+        @media (min-width: 768px) {
+          .players-section {
+            margin-left: 250px;
+          }
+        }
+        .position-group {
+          margin-bottom: 60px;
+        }
+        .position-title {
+          font-size: 2rem;
+          font-weight: 700;
+          margin-bottom: 30px;
+          text-transform: uppercase;
+          color: #fff;
+          padding-left: 15px;
+        }
+        .players-scroll-container {
+          overflow-x: auto;
+          overflow-y: hidden;
+          white-space: nowrap;
+          padding-bottom: 20px;
+          padding-left: 15px;
+          -webkit-overflow-scrolling: touch;
+        }
+        .players-scroll-container::-webkit-scrollbar {
+          display: none;
+        }
+        .player-card {
+          display: inline-block;
+          width: 250px;
+          margin-right: 15px;
+          vertical-align: top;
+          white-space: normal;
+          border-radius: 10px;
+          overflow: hidden;
+          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+          transition:
+            transform 0.3s ease,
+            box-shadow 0.3s ease;
+          position: relative;
+        }
+        .player-card:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+        }
+        .player-card:hover .player-card-image {
+          transform: scale(1.1);
+        }
+        .player-card-image {
+          width: 100%;
+          height: 350px;
+          object-fit: cover;
+          background: #f5f5f5;
+          transition: transform 0.5s ease;
+        }
+        @media (min-width: 768px) {
+          .player-card {
+            width: 350px;
+            margin-right: 20px;
+          }
+          .player-card-image {
+            height: 450px;
+          }
+        }
+        .player-card-info {
+          position: absolute;
+          bottom: 0;
+          left: 0;
+          right: 0;
+          padding: 25px;
+          background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 70%, transparent 100%);
+        }
+        .player-number-name {
+          display: flex;
+          align-items: center;
+          margin-bottom: 10px;
+        }
+        .player-number {
+          font-size: 3.5rem;
+          font-weight: 900;
+          color: #ee1e46;
+          line-height: 1;
+          margin-right: 15px;
+          text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .player-name {
+          font-size: 1.5rem;
+          font-weight: 700;
+          color: #fff;
+          line-height: 1.2;
+          text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        .player-role {
+          font-size: 0.95rem;
+          color: #fff;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          margin-top: 5px;
+          text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+      </style>
+
+      <div class="players-section">
+        <!-- Goalkeepers -->
+        <div class="position-group">
+          <h2 class="position-title">Goalkeepers</h2>
+            <div class="players-scroll-container">
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">1</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Goalkeeper</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">23</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Goalkeeper</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Defenders -->
+          <div class="position-group">
+            <h2 class="position-title">Defenders</h2>
+            <div class="players-scroll-container">
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">2</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Defender</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">3</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Defender</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">4</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Defender</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">5</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Defender</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">12</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Defender</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">13</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Defender</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">15</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Defender</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">17</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Defender</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">19</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Defender</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">20</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Defender</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Midfielders -->
+          <div class="position-group">
+            <h2 class="position-title">Midfielders</h2>
+            <div class="players-scroll-container">
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">6</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Midfielder</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">8</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Midfielder</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">10</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Midfielder</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">14</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Midfielder</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">16</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Midfielder</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">18</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Midfielder</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Forwards -->
+          <div class="position-group">
+            <h2 class="position-title">Forwards</h2>
+            <div class="players-scroll-container">
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">7</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Forward</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">9</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Forward</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">11</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Forward</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">21</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Forward</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">22</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Forward</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Player"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-number">24</div>
+                    <div class="player-name">LASTNAME</div>
+                  </div>
+                  <div class="player-role">Forward</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Coaching Staff -->
+          <div class="position-group">
+            <h2 class="position-title">Coaching Staff</h2>
+            <div class="players-scroll-container">
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Coach"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-name">COACH NAME</div>
+                  </div>
+                  <div class="player-role">Head Coach</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Coach"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-name">COACH NAME</div>
+                  </div>
+                  <div class="player-role">Assistant Coach</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Coach"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-name">COACH NAME</div>
+                  </div>
+                  <div class="player-role">Goalkeeper Coach</div>
+                </div>
+              </div>
+              <div class="player-card">
+                <img
+                  src="images/img_1.jpg"
+                  alt="Staff"
+                  class="player-card-image"
+                />
+                <div class="player-card-info">
+                  <div class="player-number-name">
+                    <div class="player-name">STAFF NAME</div>
+                  </div>
+                  <div class="player-role">Fitness Coach</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="footer-section">
+        <div class="container">
+          <div class="row">
+            <div class="col-lg-3">
+              <div class="widget mb-3">
+                <h3>News</h3>
+                <ul class="list-unstyled links">
+                  <li><a href="#">All</a></li>
+                  <li><a href="#">Club News</a></li>
+                  <li><a href="#">Media Center</a></li>
+                  <li><a href="#">Video</a></li>
+                  <li><a href="#">RSS</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-lg-3">
+              <div class="widget mb-3">
+                <h3>Tickets</h3>
+                <ul class="list-unstyled links">
+                  <li><a href="#">Online Ticket</a></li>
+                  <li><a href="#">Payment and Prices</a></li>
+                  <li><a href="#">Contact &amp; Booking</a></li>
+                  <li><a href="#">Tickets</a></li>
+                  <li><a href="#">Coupon</a></li>
+                </ul>
+              </div>
+            </div>
+            <div class="col-lg-3">
+              <div class="widget mb-3">
+                <h3>Matches</h3>
+                <ul class="list-unstyled links">
+                  <li><a href="#">Standings</a></li>
+                  <li><a href="#">World Cup</a></li>
+                  <li><a href="#">La Lega</a></li>
+                  <li><a href="#">Hyper Cup</a></li>
+                  <li><a href="#">World League</a></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-lg-3">
+              <div class="widget mb-3">
+                <h3>Social</h3>
+                <ul class="list-unstyled links">
+                  <li><a href="#">Twitter</a></li>
+                  <li><a href="#">Facebook</a></li>
+                  <li><a href="#">Instagram</a></li>
+                  <li><a href="#">Youtube</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="row text-center">
+            <div class="col-md-12">
+              <div class="pt-5">
+                <p>
+                  &copy;
+                  <script>
+                    document.write(new Date().getFullYear());
+                  </script>
+                  Wamfa. All rights reserved.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <!-- .site-wrap -->
+
+    <script src="js/jquery-3.3.1.min.js"></script>
+    <script src="js/jquery-migrate-3.0.1.min.js"></script>
+    <script src="js/jquery-ui.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/owl.carousel.min.js"></script>
+    <script src="js/jquery.stellar.min.js"></script>
+    <script src="js/jquery.countdown.min.js"></script>
+    <script src="js/bootstrap-datepicker.min.js"></script>
+    <script src="js/jquery.easing.1.3.js"></script>
+    <script src="js/aos.js"></script>
+    <script src="js/jquery.fancybox.min.js"></script>
+    <script src="js/jquery.sticky.js"></script>
+    <script src="js/jquery.mb.YTPlayer.min.js"></script>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
