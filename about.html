@@ -292,8 +292,11 @@
                       style="color: #faef19"
                     ></span>
                     <div>
-                      <h2 class="text-white mb-0 display-4 font-weight-bold">
-                        500+
+                      <h2
+                        class="text-white mb-0 display-4 font-weight-bold counter"
+                        data-target="500"
+                      >
+                        0+
                       </h2>
                       <p class="text-white-opacity-05 mb-0">Students Trained</p>
                     </div>
@@ -326,7 +329,12 @@
                           style="color: #faef19"
                         ></span>
                         <div>
-                          <h3 class="text-white mb-1 font-weight-bold">50+</h3>
+                          <h3
+                            class="text-white mb-1 font-weight-bold counter"
+                            data-target="50"
+                          >
+                            0+
+                          </h3>
                           <p class="text-white-opacity-05 mb-0 small">
                             Professional Players
                           </p>
@@ -351,7 +359,12 @@
                           style="color: #faef19"
                         ></span>
                         <div>
-                          <h3 class="text-white mb-1 font-weight-bold">15+</h3>
+                          <h3
+                            class="text-white mb-1 font-weight-bold counter"
+                            data-target="15"
+                          >
+                            0+
+                          </h3>
                           <p class="text-white-opacity-05 mb-0 small">
                             Expert Coaches
                           </p>
@@ -377,10 +390,12 @@
               >
                 <div class="card-body p-4 text-center">
                   <h1
-                    class="display-3 font-weight-bold mb-2"
+                    class="display-3 font-weight-bold mb-2 counter"
                     style="color: #001256"
+                    data-target="98"
+                    data-suffix="%"
                   >
-                    98%
+                    0%
                   </h1>
                   <p class="mb-0 font-weight-bold" style="color: #001256">
                     Academic Success Rate
@@ -399,10 +414,12 @@
               >
                 <div class="card-body p-4 text-center">
                   <h1
-                    class="display-3 font-weight-bold mb-2"
+                    class="display-3 font-weight-bold mb-2 counter"
                     style="color: #001256"
+                    data-target="100"
+                    data-suffix="%"
                   >
-                    100%
+                    0%
                   </h1>
                   <p class="mb-0 font-weight-bold" style="color: #001256">
                     Scholarship Opportunities
@@ -421,10 +438,12 @@
               >
                 <div class="card-body p-4 text-center">
                   <h1
-                    class="display-3 font-weight-bold mb-2"
+                    class="display-3 font-weight-bold mb-2 counter"
                     style="color: #001256"
+                    data-target="25"
+                    data-suffix="+"
                   >
-                    25+
+                    0+
                   </h1>
                   <p class="mb-0 font-weight-bold" style="color: #001256">
                     Partner Clubs Worldwide
@@ -653,5 +672,53 @@
     <script src="js/jquery.mb.YTPlayer.min.js"></script>
 
     <script src="js/main.js"></script>
+
+    <script>
+      // Counter animation on scroll
+      function animateCounter(element) {
+        const target = parseInt(element.getAttribute("data-target"));
+        const suffix = element.getAttribute("data-suffix") || "+";
+        const duration = 2000; // 2 seconds
+        const increment = target / (duration / 16); // 60fps
+        let current = 0;
+
+        const updateCounter = () => {
+          current += increment;
+          if (current < target) {
+            element.textContent = Math.floor(current) + suffix;
+            requestAnimationFrame(updateCounter);
+          } else {
+            element.textContent = target + suffix;
+          }
+        };
+
+        updateCounter();
+      }
+
+      // Intersection Observer to trigger animation when in view
+      const observerOptions = {
+        threshold: 0.5,
+        rootMargin: "0px",
+      };
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (
+            entry.isIntersecting &&
+            !entry.target.classList.contains("counted")
+          ) {
+            entry.target.classList.add("counted");
+            animateCounter(entry.target);
+          }
+        });
+      }, observerOptions);
+
+      // Observe all counter elements
+      document.addEventListener("DOMContentLoaded", () => {
+        document.querySelectorAll(".counter").forEach((counter) => {
+          observer.observe(counter);
+        });
+      });
+    </script>
   </body>
 </html>

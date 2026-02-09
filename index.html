@@ -87,8 +87,16 @@
         <div class="container">
           <div class="row align-items-center">
             <div class="col-lg-5 ml-auto">
-              <h1 class="text-white">World Cup Event</h1>
-              <div id="date-countdown"></div>
+              <h1
+                class="text-white"
+                style="text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.8)"
+              >
+                World Cup Event
+              </h1>
+              <div
+                id="date-countdown"
+                style="text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.8)"
+              ></div>
               <p>
                 <a href="#" class="btn btn-primary py-3 px-4 mr-3"
                   >Book Ticket</a
@@ -127,6 +135,106 @@
                     <li>Stephan Murillo (9)</li>
                     <li>Ned Ritter (5)</li>
                   </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Training Gallery Carousel -->
+      <div class="site-section">
+        <div class="container">
+          <div class="row mb-5">
+            <div class="col-12 title-section text-center">
+              <h2 class="heading">Academy Life</h2>
+              <p class="text-white-opacity-05">
+                Training sessions, team activities, and daily life at WAMFA
+              </p>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-12">
+              <div class="owl-carousel owl-theme training-carousel">
+                <div class="item">
+                  <div class="training-image-card">
+                    <img
+                      src="images/img_1.jpg"
+                      alt="Training Session"
+                      class="img-fluid"
+                    />
+                    <div class="training-caption">
+                      <h4>Morning Training Session</h4>
+                      <p>
+                        Players working on technical skills and ball control
+                      </p>
+                    </div>
+                  </div>
+                </div>
+                <div class="item">
+                  <div class="training-image-card">
+                    <img
+                      src="images/img_2.jpg"
+                      alt="Team Practice"
+                      class="img-fluid"
+                    />
+                    <div class="training-caption">
+                      <h4>Team Practice</h4>
+                      <p>Tactical drills and team coordination exercises</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="item">
+                  <div class="training-image-card">
+                    <img
+                      src="images/img_3.jpg"
+                      alt="Fitness Training"
+                      class="img-fluid"
+                    />
+                    <div class="training-caption">
+                      <h4>Fitness & Conditioning</h4>
+                      <p>Building strength and endurance on the field</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="item">
+                  <div class="training-image-card">
+                    <img
+                      src="images/img_1.jpg"
+                      alt="Academy Classroom"
+                      class="img-fluid"
+                    />
+                    <div class="training-caption">
+                      <h4>Classroom Education</h4>
+                      <p>Academic excellence alongside athletic development</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="item">
+                  <div class="training-image-card">
+                    <img
+                      src="images/img_2.jpg"
+                      alt="Match Day"
+                      class="img-fluid"
+                    />
+                    <div class="training-caption">
+                      <h4>Match Day Preparation</h4>
+                      <p>Getting ready for competitive matches</p>
+                    </div>
+                  </div>
+                </div>
+                <div class="item">
+                  <div class="training-image-card">
+                    <img
+                      src="images/img_3.jpg"
+                      alt="Team Building"
+                      class="img-fluid"
+                    />
+                    <div class="training-caption">
+                      <h4>Team Building Activities</h4>
+                      <p>Creating bonds and developing leadership skills</p>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
@@ -610,5 +718,90 @@
     <script src="js/jquery.mb.YTPlayer.min.js"></script>
 
     <script src="js/main.js"></script>
+
+    <style>
+      .training-carousel .item {
+        padding: 10px;
+      }
+
+      .training-image-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        transition: transform 0.3s ease;
+      }
+
+      .training-image-card:hover {
+        transform: scale(1.05);
+      }
+
+      .training-image-card img {
+        width: 100%;
+        height: 400px;
+        object-fit: cover;
+      }
+
+      .training-caption {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(
+          to top,
+          rgba(0, 18, 86, 0.95),
+          rgba(0, 18, 86, 0.7)
+        );
+        padding: 20px;
+        transform: translateY(calc(100% - 60px));
+        transition: transform 0.3s ease;
+      }
+
+      .training-image-card:hover .training-caption {
+        transform: translateY(0);
+      }
+
+      .training-caption h4 {
+        color: #faef19;
+        font-weight: bold;
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+      }
+
+      .training-caption p {
+        color: #fff;
+        margin: 0;
+        opacity: 0.9;
+      }
+    </style>
+
+    <script>
+      $(document).ready(function () {
+        $(".training-carousel").owlCarousel({
+          loop: true,
+          margin: 20,
+          nav: true,
+          dots: true,
+          autoplay: true,
+          autoplayTimeout: 4000,
+          autoplayHoverPause: true,
+          navText: [
+            '<span class="icon-keyboard_arrow_left"></span>',
+            '<span class="icon-keyboard_arrow_right"></span>',
+          ],
+          responsive: {
+            0: {
+              items: 1,
+            },
+            600: {
+              items: 2,
+            },
+            1000: {
+              items: 3,
+            },
+          },
+        });
+      });
+    </script>
   </body>
 </html>
